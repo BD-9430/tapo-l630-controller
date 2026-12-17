@@ -1,0 +1,16 @@
+# Configuration example for Tapo L630/L530/L535 smart bulbs.
+# Copy this file to config.yaml and adjust it for your setup.
+# Recommended: Set a static DHCP IP reservation per bulb in your router.
+
+devices:
+  - id: desk
+    name: DESK
+    ip: 192.168.1.177
+
+  - id: hallway
+    name: HALLWAY
+    ip: 192.168.1.168
+
+  - id: bed
+    name: BED
+    ip: 192.168.1.21

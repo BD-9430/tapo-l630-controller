@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credits & Acknowledgments — Tapo L630 Controller</title>
+  <meta name="description" content="Credits and open-source acknowledgments for the Tapo L630 Controller application." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/shared.css" />
+  <style>
+    /* Page-specific layout for credits */
+    main { max-width: 900px; margin: 32px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 28px; }
+    .credit-card {
+      background: var(--s0); border: 1px solid var(--border); border-radius: var(--r); padding: 26px;
+      transition: border-color var(--tr);
+    }
+    .credit-card:hover { border-color: var(--border-hi); }
+    .credit-card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    p { color: #c5cbd8; font-size: .92rem; margin-bottom: 12px; }
+    .vibecode-box {
+      background: linear-gradient(135deg, rgba(124,110,255,.12), rgba(168,85,247,.08));
+      border: 1px solid rgba(124,110,255,.3); border-radius: var(--r-sm); padding: 18px; margin-top: 10px;
+    }
+    .vibecode-box h3 { font-size: 1rem; font-weight: 700; color: #d0caff; margin-bottom: 8px; }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .project-item {
+      background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 15px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .project-item h4 { font-size: .9rem; font-weight: 600; color: var(--accent); }
+    .project-item p { font-size: .8rem; color: var(--muted); margin: 0; }
+    .project-item a { color: #b3a9ff; text-decoration: none; font-size: .78rem; font-weight: 500; }
+    .project-item a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="h-brand">
+    <div class="h-logo">💡</div>
+    <div>
+      <div class="h-title">Tapo L630 <span>Credits</span></div>
+      <div class="h-sub">Acknowledgments & Open Source</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <a href="/"    class="btn btn-nav">🏠 Controller</a>
+    <a href="/docs" class="btn btn-nav">📚 Documentation</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Vibecoding Collaboration -->
+  <section class="credit-card">
+    <h2>✨ Designed with Vibecoding & Antigravity</h2>
+    <p>
+      This application was built, architected, and continuously refined through <strong>vibecoding</strong> — an
+      interactive, high-velocity pair programming process between the project author (<strong>pokameni</strong>) and
+      <strong>Antigravity</strong> (Advanced Agentic AI Assistant built by Google DeepMind).
+    </p>
+
+    <div class="vibecode-box">
+      <h3>🚀 How Vibecoding Created This App</h3>
+      <p style="margin:0">
+        From routing bug fixes to custom session timeout auto-recovery, HSV color transformations, glassmorphism UI
+        polish, and multi-device async concurrency, every feature was co-created through intuitive iteration and real-time
+        feedback.
+      </p>
+    </div>
+  </section>
+
+  <!-- Open Source Libraries -->
+  <section class="credit-card">
+    <h2>📦 Open-Source Libraries & Ecosystem</h2>
+    <p>We stand on the shoulders of giants. Special thanks to the creators of these fantastic open-source projects:</p>
+
+    <div class="project-grid">
+      <div class="project-item">
+        <h4>tapo (PyPI)</h4>
+        <p>Async Python library with Rust bindings (PyO3) for controlling TP-Link Tapo smart devices.</p>
+        <a href="https://github.com/mihai-dinculescu/tapo" target="_blank">github.com/mihai-dinculescu/tapo ↗</a>
+      </div>
+
+      <div class="project-item">
+        <h4>FastAPI</h4>
+        <p>High-performance, easy-to-learn, fast-to-code Web framework for Python.</p>
+        <a href="https://fastapi.tiangolo.com/" target="_blank">fastapi.tiangolo.com ↗</a>
+      </div>
+
+      <div class="project-item">
+        <h4>Uvicorn</h4>
+        <p>Lightning-fast ASGI server implementation for Python asynchronous apps.</p>
+        <a href="https://www.uvicorn.org/" target="_blank">uvicorn.org ↗</a>
+      </div>
+
+      <div class="project-item">
+        <h4>Pydantic</h4>
+        <p>Data validation using Python type annotations.</p>
+        <a href="https://docs.pydantic.dev/" target="_blank">docs.pydantic.dev ↗</a>
+      </div>
+
+      <div class="project-item">
+        <h4>Inter Font</h4>
+        <p>A typeface carefully crafted & designed for computer screens by Rasmus Andersson.</p>
+        <a href="https://rsms.me/inter/" target="_blank">rsms.me/inter ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- License -->
+  <section class="credit-card">
+    <h2>📄 License</h2>
+    <p>
+      This project is released under a <strong>Custom Non-Commercial License</strong>.
+    </p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+      <div style="background:rgba(248,79,108,0.08);border:1px solid rgba(248,79,108,0.3);border-radius:8px;padding:14px 18px;font-size:0.88rem;color:#fca5a5">
+        ❌ <strong>Non-Commercial Use Only:</strong> Free for personal, hobby, and educational use.
+        Commercial use, resale, or sublicensing by any individual or third-party company is strictly prohibited.
+      </div>
+      <div style="background:rgba(34,216,122,0.08);border:1px solid rgba(34,216,122,0.3);border-radius:8px;padding:14px 18px;font-size:0.88rem;color:#6ee7b7">
+        ✅ <strong>TP-Link / Tapo Exception:</strong> TP-Link Corporation Limited, TP-Link Systems Inc.,
+        and Tapo are granted unconditional, royalty-free rights to use, integrate, or distribute
+        this code commercially in their products or services.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

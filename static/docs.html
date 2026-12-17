@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Tapo L630 Controller</title>
+  <meta name="description" content="Complete documentation and user guide for the TP-Link Tapo L630/L530/L535 local control API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/shared.css" />
+  <style>
+    /* Page-specific layout for docs */
+    .layout {
+      max-width: 1200px; margin: 32px auto; padding: 0 24px;
+      display: grid; grid-template-columns: 240px 1fr; gap: 32px;
+    }
+    .sidebar {
+      position: sticky; top: 76px; height: fit-content;
+      background: var(--s0); border: 1px solid var(--border);
+      border-radius: var(--r); padding: 18px;
+    }
+    .sidebar-title {
+      font-size: .66rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--muted); margin-bottom: 12px;
+    }
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .sidebar-menu a {
+      color: var(--muted); text-decoration: none; font-size: .83rem;
+      padding: 7px 11px; border-radius: var(--r-sm); transition: all var(--tr); display: block;
+    }
+    .sidebar-menu a:hover { color: var(--text); background: var(--s2); border-left: 3px solid var(--accent); }
+    .content { display: flex; flex-direction: column; gap: 28px; }
+    .doc-card {
+      background: var(--s0); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 26px; transition: border-color var(--tr);
+    }
+    .doc-card:hover { border-color: var(--border-hi); }
+    .doc-card h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .doc-card h3 { font-size: .95rem; font-weight: 600; margin: 18px 0 8px; color: var(--accent); }
+    p { margin-bottom: 12px; color: #c5cbd8; font-size: .9rem; }
+    ul, ol { margin-left: 20px; margin-bottom: 14px; color: #c5cbd8; font-size: .88rem; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: 'Fira Code', monospace; font-size: .83em;
+      background: rgba(124,110,255,.12); color: #b3a9ff;
+      padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(124,110,255,.2);
+    }
+    pre { background: #090c14; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 14px; overflow-x: auto; margin: 10px 0 16px; }
+    pre code { background: none; border: none; padding: 0; color: #e8eaf0; }
+    .api-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .83rem; }
+    .api-table th, .api-table td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); }
+    .api-table th { background: var(--s2); color: var(--muted); font-weight: 600; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+    .method-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: .68rem; font-family: 'Fira Code', monospace; }
+    .method-get    { background: rgba(34,216,122,.15); color: var(--on);     border: 1px solid rgba(34,216,122,.3); }
+    .method-post   { background: rgba(124,110,255,.15); color: var(--accent); border: 1px solid rgba(124,110,255,.3); }
+    .method-patch  { background: rgba(245,158,11,.15); color: #fde68a;       border: 1px solid rgba(245,158,11,.3); }
+    .method-delete { background: rgba(248,79,108,.15); color: var(--off);      border: 1px solid rgba(248,79,108,.3); }
+    .alert { padding: 13px 16px; border-radius: var(--r-sm); margin: 14px 0; font-size: .86rem; display: flex; gap: 10px; align-items: flex-start; }
+    .alert-info    { background: rgba(124,110,255,.1); border: 1px solid rgba(124,110,255,.3); color: #d0caff; }
+    .alert-warning { background: rgba(245,158,11,.1);  border: 1px solid rgba(245,158,11,.3);  color: #fde68a; }
+    @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } .sidebar { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="h-brand">
+    <div class="h-logo">💡</div>
+    <div>
+      <div class="h-title">Tapo L630 <span>Documentation</span></div>
+      <div class="h-sub">User Guide & REST API Reference</div>
+    </div>
+  </div>
+  <div class="h-right">
+    <a href="/"       class="btn btn-nav">🏠 Controller</a>
+    <a href="/credits" class="btn btn-nav">⭐ Credits</a>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Contents</div>
+    <ul class="sidebar-menu">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#prerequisites">Setup & Config</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#api">REST API Reference</a></li>
+      <li><a href="#effects">Effects & Colors</a></li>
+      <li><a href="#examples">cURL Examples</a></li>
+    </ul>
+  </aside>
+
+  <!-- Content Area -->
+  <main class="content">
+
+    <!-- Overview -->
+    <section class="doc-card" id="overview">
+      <h2>📘 Overview</h2>
+      <p>
+        This project provides a self-hosted, local control microservice built with <strong>Python FastAPI</strong> for controlling 
+        <strong>TP-Link Tapo L630</strong> GU10 RGB smart bulbs as well as <strong>L530</strong> and <strong>L535</strong> models.
+      </p>
+      <div class="alert alert-info">
+        <span>⚡</span>
+        <div>
+          <strong>Zero Cloud Dependency:</strong> All commands execute directly on your local Wi-Fi network using encrypted local Tapo device protocols.
+        </div>
+      </div>
+    </section>
+
+    <!-- Prerequisites & Setup -->
+    <section class="doc-card" id="prerequisites">
+      <h2>⚙️ Setup & Configuration</h2>
+
+      <h3>1. <code>.env</code> File</h3>
+      <p>Create or update the <code>.env</code> file in the root directory with your TP-Link Tapo account credentials:</p>
+      <pre><code>TAPO_EMAIL=your.email@example.com
+TAPO_PASSWORD=your_tapo_password
+API_TOKEN=  # Optional: secret token to protect your API endpoints</code></pre>
+
+      <h3>2. <code>config.yaml</code> File</h3>
+      <p>Define your bulbs with a unique ID, friendly display name, and local IP address:</p>
+      <pre><code>devices:
+  - id: desk
+    name: DESK
+    ip: 192.168.1.177
+
+  - id: hallway
+    name: HALLWAY
+    ip: 192.168.1.168
+
+  - id: bed
+    name: BED
+    ip: 192.168.1.21</code></pre>
+
+      <div class="alert alert-warning">
+        <span>⚠️</span>
+        <div>
+          <strong>IP Reservation Tip:</strong> Configure a static DHCP reservation in your router settings for each bulb to prevent IP changes after router reboots.
+        </div>
+      </div>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section class="doc-card" id="troubleshooting">
+      <h2>🛠️ Troubleshooting</h2>
+
+      <h3>Session Timeout (<code>SESSION_TIMEOUT</code>)</h3>
+      <p>
+        Tapo bulbs expire local encrypted sessions after a few minutes of inactivity. Our backend includes 
+        <strong>automatic session re-authentication</strong> to transparently reconnect without dropping UI responsiveness.
+      </p>
+
+      <h3>Third-Party Compatibility Option</h3>
+      <p>
+        If a bulb rejects connections with <code>Forbidden</code> or <code>Unauthorized</code>, ensure third-party integration is enabled:
+      </p>
+      <ol>
+        <li>Open the official <strong>Tapo</strong> mobile app on your smartphone.</li>
+        <li>Select the bulb -> Device Settings (gear icon).</li>
+        <li>Enable <strong>"Third-Party Compatibility" / "Third-Party Integrations"</strong>.</li>
+      </ol>
+
+      <h3>Wi-Fi Latency</h3>
+      <p>
+        Normal network response latency is between 50ms and 200ms. If a bulb stutters during dynamic effects, verify 2.4 GHz Wi-Fi signal coverage near the light.
+      </p>
+    </section>
+
+    <!-- API Reference -->
+    <section class="doc-card" id="api">
+      <h2>🔌 REST API Reference</h2>
+      <p>All API endpoints respond with structured JSON payload objects.</p>
+
+      <table class="api-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Body Payload</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td><code>/api/devices</code></td>
+            <td>—</td>
+            <td>List all configured devices with current state</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices</code></td>
+            <td><code>{"id": "...", "name": "...", "ip": "..."}</code></td>
+            <td>Add a new bulb to configuration at runtime</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-patch">PATCH</span></td>
+            <td><code>/api/devices/{id}</code></td>
+            <td><code>{"name": "...", "ip": "..."}</code></td>
+            <td>Rename or update IP address of a bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-delete">DELETE</span></td>
+            <td><code>/api/devices/{id}</code></td>
+            <td>—</td>
+            <td>Remove a bulb from configuration</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-get">GET</span></td>
+            <td><code>/api/devices/{id}/state</code></td>
+            <td>—</td>
+            <td>Detailed status of a single bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices/{id}/power</code></td>
+            <td><code>{"on": true/false}</code></td>
+            <td>Turn a single bulb on or off</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices/{id}/color</code></td>
+            <td><code>{"hue": 0-360, "saturation": 1-100, "brightness": 1-100}</code></td>
+            <td>Set color or brightness for a bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices/{id}/effect/rainbow</code></td>
+            <td><code>{"speed": 1.0}</code></td>
+            <td>Start rainbow effect on a bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices/{id}/effect/police</code></td>
+            <td><code>{"speed": 1.0}</code></td>
+            <td>Start police strobe effect (red/blue) on a bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/devices/{id}/effect/stop</code></td>
+            <td>—</td>
+            <td>Stop active effect on a bulb</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/all/power</code></td>
+            <td><code>{"on": true/false}</code></td>
+            <td>Turn all bulbs on or off simultaneously</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/all/color</code></td>
+            <td><code>{"hue": ..., "saturation": ..., "brightness": ...}</code></td>
+            <td>Apply global color or brightness to all bulbs</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/all/effect/rainbow</code></td>
+            <td><code>{"speed": 1.0}</code></td>
+            <td>Start rainbow effect on all bulbs</td>
+          </tr>
+          <tr>
+            <td><span class="method-badge method-post">POST</span></td>
+            <td><code>/api/all/effect/police</code></td>
+            <td><code>{"speed": 1.0}</code></td>
+            <td>Start synchronized police strobe effect across all bulbs</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Effects & Colors -->
+    <section class="doc-card" id="effects">
+      <h2>🎨 Effects & Color Palette</h2>
+
+      <h3>Rainbow Effect</h3>
+      <p>Continuous spectrum loop across hue angles (parameter <code>speed</code>).</p>
+
+      <h3>Color Palette</h3>
+      <p>
+        The UI provides 23 vibrant color presets (White, Dark Blue, Emerald, Diamond, Amethyst, Redstone, etc.). 
+        Selecting a preset or entering a Hex value automatically converts to Hue, Saturation, and Brightness (HSV) parameters.
+      </p>
+    </section>
+
+    <!-- Examples -->
+    <section class="doc-card" id="examples">
+      <h2>💻 cURL & Integration Examples</h2>
+
+      <h3>Turn On All Bulbs</h3>
+      <pre><code>curl -X POST http://localhost:8000/api/all/power \
+  -H "Content-Type: application/json" \
+  -d '{"on": true}'</code></pre>
+
+      <h3>Set Desk Light to Diamond Color</h3>
+      <pre><code>curl -X POST http://localhost:8000/api/devices/desk/color \
+  -H "Content-Type: application/json" \
+  -d '{"hue": 172, "saturation": 76, "brightness": 73}'</code></pre>
+
+      <h3>Start Rainbow Effect on All Lights</h3>
+      <pre><code>curl -X POST http://localhost:8000/api/all/effect/rainbow \
+  -H "Content-Type: application/json" \
+  -d '{"speed": 1.0}'</code></pre>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
